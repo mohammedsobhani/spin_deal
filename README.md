@@ -1,66 +1,80 @@
 # SPIN Deal
 
-SPIN Deal is a Flutter game about consultative selling. In each level, help a
-customer's problems outweigh the cost of a product on an animated 2D balance.
-The game uses SPIN-style questions to teach players to uncover problems, grow
-their impact, and connect solutions to customer-stated needs.
+**SPIN Deal** is an interactive Flutter simulation game centered on consultative selling. In each level, players guide a customer through a discovery conversation—building the perceived value of their problems on an animated 2D balance scale until the cost of inaction outweighs the price of the solution. Powered by the **SPIN Selling** methodology, the game trains players to uncover latent pain points, amplify their business impact, and align solutions with explicit customer needs.
 
-## Features
+---
 
-- Four campaign scenarios, from a neighborhood café to a logistics company.
-- A custom-painted, animated balance arena with draggable problem cards.
-- Trust, patience, limited moves, and customer reactions that respond to play.
-- Implication and Need-payoff questions, plus concern checks and deal proposals.
-- Stars, level unlocks, and campaign progress saved locally.
-- A guide to the sales concepts behind the game.
+## Key Features
 
-## Play
+* **Progressive Campaign Scenarios:** Navigate four distinct business environments, scaling from a neighborhood café to an enterprise logistics firm.
+* **Interactive 2D Balance Arena:** Experience a custom-painted, physics-inspired balance scale featuring responsive, draggable problem cards.
+* **Dynamic Conversation Mechanics:** Manage customer trust, patience, and limited move counts with real-time behavioral reactions to your dialogue choices.
+* **SPIN Questioning Framework:** Deploy **Implication** questions to compound problem weight and **Need-Payoff** questions to establish explicit value, alongside concern checks and deal closing proposals.
+* **Local Progression Tracking:** Automatically persist star ratings, unlocked levels, and overall campaign progress locally.
+* **Built-In Sales Playbook:** Reference an in-app guide covering the core consultative selling principles behind the gameplay.
 
-1. Select an unlocked scenario from the level screen.
-2. Optionally choose likely customer problems during pre-call planning.
-3. Start the game, then drag a problem card onto the left balance pan. You can
-   also tap a card to add it.
-4. Ask Implication questions to increase the problem's weight. Ask
-   Need-payoff questions to uncover what the customer values.
-5. Check concerns, summarize, and propose a realistic next step before moves
-   or patience run out.
+---
 
-## Run locally
+## Gameplay Loop
 
-Requires the Flutter SDK. This repository currently includes web and Windows
-platform targets.
+1. **Select a Scenario:** Choose an unlocked business case from the campaign level screen.
+2. **Pre-Call Planning (Optional):** Hypothesize and select likely customer pain points before entering the conversation.
+3. **Identify & Weigh Problems:** Drag problem cards onto the left pan of the balance scale (or tap to place them) to establish initial pain points.
+4. **Develop Value:** Ask **Implication** questions to increase the weight of identified problems, followed by **Need-Payoff** questions to uncover what the customer values most.
+5. **Address Concerns & Close:** Resolve lingering objections, summarize key takeaways, and propose a realistic next step before running out of moves or customer patience.
 
-```powershell
-flutter pub get
-flutter run -d chrome
-```
+---
 
-To run the Windows desktop version instead:
+## Getting Started
 
-```powershell
-flutter run -d windows
-```
+### Prerequisites
 
-## Verify
+* [Flutter SDK](https://docs.flutter.dev/get-started/install) installed and configured on your machine.
+* Currently supported target platforms: **Web** and **Windows Desktop**.
+
+### Running Locally
+
+1. **Install dependencies:**
+   ```powershell
+   flutter pub get
+   ```
+
+2. **Launch the application:**
+   * **Web (Chrome):**
+     ```powershell
+     flutter run -d chrome
+     ```
+   * **Windows Desktop:**
+     ```powershell
+     flutter run -d windows
+     ```
+
+### Verification & Testing
+
+Run static analysis and execute the test suite to verify your local environment:
 
 ```powershell
 flutter analyze
 flutter test
 ```
 
-## Project layout
+---
 
-| Path | Purpose |
-|---|---|
-| `lib/main.dart` | App entry point and theme setup |
-| `lib/data.dart` | Four campaign scenarios and their question content |
-| `lib/models.dart` | Scenario, problem, and question data models |
-| `lib/engine.dart` | Conversation rules, scoring, and game state |
-| `lib/progress.dart` | Local star and unlock persistence |
-| `lib/screens/balance_game.dart` | Playable 2D balance arena |
-| `lib/screens/` | Home, planning, game, results, and guide screens |
-| `lib/widgets.dart` | Reusable balance, meter, and star widgets |
-| `test/` | Engine and widget tests |
+## Project Architecture
 
-Add or edit campaign scenarios in `lib/data.dart`; the game rules are in
-`lib/engine.dart`.
+| Path | Description |
+| :--- | :--- |
+| `lib/main.dart` | Application entry point and global theme configuration. |
+| `lib/data.dart` | Campaign scenario definitions and SPIN question banks. |
+| `lib/models.dart` | Core data models for scenarios, problems, and dialogue options. |
+| `lib/engine.dart` | State management, scoring logic, and conversation rules engine. |
+| `lib/progress.dart` | Local storage persistence for star ratings and level unlocks. |
+| `lib/screens/balance_game.dart` | Interactive 2D balance scale arena implementation. |
+| `lib/screens/` | UI views for Home, Pre-Call Planning, Gameplay, Results, and Sales Guide. |
+| `lib/widgets.dart` | Reusable UI components (balance scale, meters, star indicators). |
+| `test/` | Unit and widget test suites covering game logic and UI rendering. |
+
+### Customization
+
+* **Scenarios & Content:** Add or modify campaign levels and dialogue trees in `lib/data.dart`.
+* **Game Mechanics:** Adjust scoring weights, patience thresholds, and progression rules in `lib/engine.dart`.
